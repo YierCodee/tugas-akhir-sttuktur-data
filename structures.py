@@ -22,7 +22,7 @@ class Kader:
 def tambah_riwayat(kader, kegiatan, tahun, ket):
     node = Riwayat(kegiatan, tahun, ket)
     if kader.head is None:
-        kader.head = None
+        kader.head = node
         return
     cur = kader.head
     while cur.next:
@@ -44,9 +44,15 @@ def hapus_riwayat(kader, kegiatan):
 def riwayat_ke_list(kader):
     hasil, cur = [], kader.head
     while cur:
-        hasil.append({"Kegiatan" : cur.kegiatan, "tahun": cur.tahun, "ket": cur.ket})
+        hasil.append({"kegiatan": cur.kegiatan, "tahun": cur.tahun, "ket": cur.ket})
         cur = cur.next
     return hasil
+
+def cari_kader(daftar, nim):         # linear search
+    for k in daftar:
+        if k.nim == nim:
+            return k
+    return None
 
 def hapus_kader(daftar, nim):
     for i, k in enumerate(daftar):
