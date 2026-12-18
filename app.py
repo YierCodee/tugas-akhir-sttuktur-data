@@ -9,11 +9,10 @@ CORS(app)
 daftar_kader = []
 muat(daftar_kader)
 
-JENJANG = {"belum", "DAD", "DAM", "DAP"}
+JENJANG = {"Belum", "DAD", "DAM", "DAP"}
 
 def error(pesan, kode=400):
     return jsonify(error=pesan), kode
-
 
 # KADER
 @app.get("/kader")
@@ -56,7 +55,7 @@ def ubah_kader(nim):
     d = request.get_json(silent=True) or {}
     if "jenjang" in d and d["jenjang"] not in JENJANG:
         return error("jenjang tidak valid")
-    for f in ["nama", "komisariat", "jenjag"]:
+    for f in ["nama", "komisariat", "jenjang"]:
         if f in d :setattr(k, f, d[f])
     if "angkatan" in d: k.angkatan = int(d["angkatan"])
     simpan(daftar_kader)

@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
 import { getKader, hapusKader } from "./api";
-import KaderForm from "./components/KaderForm";
+import Layout from "./components/Layout";
+import Dashboard from "./components/Dashboard";
+import DataKader from "./components/DataKader";
+import Komisariat from "./components/Komisariat";
+import Visualisasi from "./components/Visualisasi";
 import DetailKader from "./components/DetailKader";
-import "./App.css";
 
 export default function App() {
   const [daftar, setDaftar] = useState([]);
-  const [q, setQ] = useState("");
+  const [view, setView] = useState("dashboard");
   const [pilih, setPilih] = useState(null);
   const [error, setError] = useState("");
 
   const muat = () =>
-    getKader(q).then(setDaftar).catch(() => setError("Backend Flask belum jalan"));
-  useEffect(() => { muat(); }, [q]);
+    getKader().then(setDaftar).catch(() => setError("Backend Flask belum jalan"));
+  useEffect(() => { muat(); }, []);
 
   async function hapus(nim, nama) {
     if (!confirm(`Hapus kader ${nama} beserta seluruh riwayatnya?`)) return;
@@ -20,42 +23,32 @@ export default function App() {
     muat();
   }
 
-  return (
-    <div className="container">
-      <h1>KADERBASE</h1>
-      {error && <p className="error">{error}</p>}
+  const komisariat = new Set(daftar.map((k) => k.komisariat)).size;
 
-      {pilih ? (
-        <DetailKader nim={pilih} onTutup={() => setPilih(null)} onBerubah={muat} />
-      ) : (
-        <>
-          <KaderForm onSukses={muat} />
-          <input
-            className="cari"
-            placeholder="Cari nama atau NIM..."
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-          />
-          <table>
-            <thead>
-              <tr><th>NIM</th><th>Nama</th><th>Angkatan</th><th>Jenjang</th><th>Riwayat</th><th></th></tr>
-            </thead>
-            <tbody>
-              {daftar.map((k) => (
-                <tr key={k.nim}>
-                  <td>{k.nim}</td><td>{k.nama}</td><td>{k.angkatan}</td><td>{k.jenjang}</td>
-                  <td>{k.riwayat.length} node</td>
-                  <td>
-                    <button onClick={() => setPilih(k.nim)}>Detail</button>{" "}
-                    <button onClick={() => hapus(k.nim, k.nama)}>Hapus</button>
-                  </td>
-                </tr>
-              ))}
-              {daftar.length === 0 && <tr><td colSpan="6">Belum ada data</td></tr>}
-            </tbody>
-          </table>
-        </>
+  return (
+    <Layout view={view} onNavigate={setView} komisariat={komisariat}>
+      {view === "dashboard" && (
+        <Dashboard daftar={daftar} onLihatData={() => setView("data")} />
       )}
-    </div>
+      {view === "komisariat" && <Komisariat daftar={daftar} />}
+      {view === "visualisasi" && (
+        <Visualisasi
+          daftar={daftar}
+          onKelola={(nim) => { setPilih(nim); setView("data"); }}
+        />
+      )}
+      {view === "data" &&
+        (pilih ? (
+          <DetailKader nim={pilih} onTutup={() => setPilih(null)} onBerubah={muat} />
+        ) : (
+          <DataKader
+            daftar={daftar}
+            error={error}
+            onPilih={setPilih}
+            onHapus={hapus}
+            onSukses={muat}
+          />
+        ))}
+    </Layout>
   );
 }

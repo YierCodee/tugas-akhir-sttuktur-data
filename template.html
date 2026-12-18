@@ -1,0 +1,565 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KADERBASE — Visualisasi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#581C87',
+        'on-primary': '#FFFFFF',
+        'secondary': '#F1EEF6',
+        'on-secondary': '#1E1B4B',
+        'accent': '#C026D3',
+        'on-accent': '#FFFFFF',
+        'background': '#F3E8FF',
+        'on-background': '#1E1B4B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1B4B',
+        'surface-variant': '#F3F0FA',
+        'on-surface-variant': '#475569',
+        'border': '#CBD5E1',
+        'destructive': '#DC2626',
+        'on-destructive': '#FFFFFF',
+        'ring': '#C026D3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Fira Sans"', 'sans-serif'],
+        'title': ['"Fira Sans"', 'sans-serif'],
+        'body': ['"Fira Sans"', 'sans-serif'],
+        'label': ['"Fira Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&amp;family=Fira+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .kaderbase-backdrop {
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(165, 216, 243, 0.85) 0%, transparent 48%),
+        radial-gradient(circle at 88% 18%, rgba(251, 182, 206, 0.78) 0%, transparent 50%),
+        radial-gradient(circle at 52% 85%, rgba(243, 213, 255, 0.72) 0%, transparent 55%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] kaderbase-backdrop" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] w-full flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Navigasi Mobile (< lg) -->
+    <header class="lg:hidden w-full bg-surface/85 backdrop-blur-md border-b border-surface px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-accent/15 border border-accent/40 text-accent">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+        </span>
+        <span class="font-headline text-title-md text-on-background tracking-tight" data-design-text-token="title-md">KADERBASE</span>
+      </div>
+      <nav aria-label="Navigasi utama mobile" class="flex flex-wrap items-center gap-gutter-xs">
+        <a href="../daftar-kader/DaftarKader.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-sm hover:bg-surface-variant">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-sm">Dashboard</span>
+        </a>
+        <a href="../data-kader/DataKader.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-sm hover:bg-surface-variant">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">group</span>
+          <span data-design-text-token="label-sm">Data Kader</span>
+        </a>
+        <a href="../komisariat/Komisariat.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-sm hover:bg-surface-variant">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-sm">Komisariat</span>
+        </a>
+        <a href="../visualisasi/Visualisasi.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-accent text-on-accent font-label text-label-sm shadow-sm">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">device_hub</span>
+          <span data-design-text-token="label-sm">Visualisasi</span>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Sidebar Navigasi Desktop (>= lg) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:min-h-[1024px] bg-surface/85 backdrop-blur-md border-r border-surface p-gutter-xl justify-between gap-gutter-xl" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-accent/15 border border-accent/40 text-accent">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-background tracking-tight" data-design-text-token="title-md">KADERBASE</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Manajemen Kader</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navigasi utama" class="flex flex-col gap-gutter-xs">
+          <a href="../daftar-kader/DaftarKader.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg hover:bg-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../data-kader/DataKader.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg hover:bg-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Data Kader</span>
+          </a>
+          <a href="../komisariat/Komisariat.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant font-label text-label-lg hover:bg-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-lg">Komisariat</span>
+          </a>
+          <a href="../visualisasi/Visualisasi.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-accent text-on-accent font-label text-label-lg shadow-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">device_hub</span>
+            <span data-design-text-token="label-lg">Visualisasi</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-surface-variant/80 border border-border/50 p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Organisasi Aktif</span>
+        <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">4 Komisariat Terdaftar</span>
+      </div>
+    </aside>
+
+    <!-- Konten Utama Visualisasi -->
+    <div class="flex-1 min-w-0 max-w-6xl px-gutter-lg sm:px-page-margin py-section flex flex-col gap-gutter-xl">
+
+      <!-- Header -->
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-background tracking-tight" data-design-text-token="headline-lg">Visualisasi Graf</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Peta relasi antar simpul kader dan rantai riwayat perkaderan (linked list).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm" aria-label="Ringkasan graf">
+          <div class="px-gutter-md py-gutter-xs rounded-md bg-surface/80 backdrop-blur-md border border-surface shadow-sm flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Simpul</span>
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">5</span>
+          </div>
+          <div class="px-gutter-md py-gutter-xs rounded-md bg-surface/80 backdrop-blur-md border border-surface shadow-sm flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Relasi Aktif</span>
+            <span id="stat-edges" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">3</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Kanvas Graf Relasi Kader -->
+        <section aria-labelledby="graph-canvas-heading" class="lg:col-span-8">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface/80 backdrop-blur-md border border-surface p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="graph-canvas-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Graf Relasi Kader</h2>
+                <p id="relation-subtitle" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Menampilkan relasi berdasarkan kesamaan komisariat. Klik simpul untuk melihat rantai riwayat.
+                </p>
+              </div>
+
+              <!-- Pemilih Jenis Relasi -->
+              <div role="group" aria-label="Filter relasi graf" class="inline-flex flex-wrap items-center gap-gutter-xs bg-surface-variant/80 p-gutter-xs rounded-md border border-border/50">
+                <button type="button" data-rel="komisariat" class="rel-btn px-gutter-sm py-gutter-xs rounded bg-accent text-on-accent font-label text-label-sm shadow-sm transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Komisariat</span>
+                </button>
+                <button type="button" data-rel="angkatan" class="rel-btn px-gutter-sm py-gutter-xs rounded text-on-surface-variant font-label text-label-sm hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Angkatan</span>
+                </button>
+                <button type="button" data-rel="jenjang" class="rel-btn px-gutter-sm py-gutter-xs rounded text-on-surface-variant font-label text-label-sm hover:bg-surface hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Jenjang</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Stage Graf Desktop/Tablet (>= sm) -->
+            <div class="hidden sm:block relative w-full h-96 rounded-md bg-surface-variant/50 border border-border/50 overflow-hidden">
+              <!-- Layer Edge SVG -->
+              <svg id="graph-svg" viewBox="0 0 640 384" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                <!-- Garis relasi diisi via JavaScript -->
+              </svg>
+
+              <!-- Layer Simpul Kartu Kaca -->
+              <div id="graph-nodes-stage" class="relative w-full h-full">
+                <!-- Simpul diisi via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Daftar Simpul Mobile (< sm) -->
+            <div id="graph-mobile-list" class="flex flex-col gap-gutter-sm sm:hidden">
+              <!-- Kartu simpul mobile diisi via JavaScript -->
+            </div>
+
+            <!-- Legenda Ringkas -->
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-border/40">
+              <div class="flex flex-wrap items-center gap-gutter-lg">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-3 h-3 rounded-full bg-accent inline-block"></span>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Simpul Terpilih</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-3 h-3 rounded-full bg-primary inline-block"></span>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Terhubung</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-4 h-0.5 bg-primary/40 inline-block"></span>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Garis Relasi</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Klik simpul untuk inspeksi</span>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Panel Detail Simpul & Linked List Riwayat -->
+        <aside aria-labelledby="inspector-heading" class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface/80 backdrop-blur-md border border-surface p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Inspektor Simpul</span>
+                <h2 id="inspector-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ahmad Fauzi</h2>
+                <p id="inspector-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2412345 · FT · 2024</p>
+              </div>
+              <span id="inspector-jenjang" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary/10 text-primary border border-primary/20 font-label text-label-sm" data-design-text-token="label-sm">DAD</span>
+            </header>
+
+            <!-- Koneksi Terhubung -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Terhubung Dengan</span>
+              <div id="inspector-neighbors" class="flex flex-wrap gap-gutter-xs">
+                <!-- Diisi via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Rantai Riwayat Perkaderan (Linked List) -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-border/40">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Rantai Riwayat (Linked List)</span>
+                <span id="inspector-node-count" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">3 node</span>
+              </div>
+
+              <div id="inspector-chain" class="flex flex-col gap-gutter-xs">
+                <!-- Rantai HEAD -> [node] -> NULL diisi via JavaScript -->
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-border/40 flex items-center justify-end">
+              <a href="../data-kader/DataKader.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-secondary text-on-secondary border border-border/70 font-label text-label-sm hover:bg-surface-variant">
+                <span data-design-text-token="label-sm">Kelola di Data Kader</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </aside>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var nodes = [
+        {
+          nim: '2412345',
+          nama: 'Ahmad Fauzi',
+          komisariat: 'FT',
+          angkatan: 2024,
+          jenjang: 'DAD',
+          x: 20,
+          y: 26,
+          riwayat: [
+            { kegiatan: 'Masa Taaruf & Pengenalan', tahun: 2024, ket: 'Peserta aktif' },
+            { kegiatan: 'Darul Arqam Dasar (DAD)', tahun: 2024, ket: 'Lulus terbaik' },
+            { kegiatan: 'Follow Up DAD', tahun: 2025, ket: 'Mentor kelompok' }
+          ]
+        },
+        {
+          nim: '2310892',
+          nama: 'Siti Rahmawati',
+          komisariat: 'FISIP',
+          angkatan: 2023,
+          jenjang: 'DAM',
+          x: 50,
+          y: 22,
+          riwayat: [
+            { kegiatan: 'Darul Arqam Dasar (DAD)', tahun: 2023, ket: 'Lulus' },
+            { kegiatan: 'Pelatihan Kader Lokal', tahun: 2024, ket: 'Sekretaris panitia' },
+            { kegiatan: 'Darul Arqam Madya (DAM)', tahun: 2024, ket: 'Lulus penuh' }
+          ]
+        },
+        {
+          nim: '2210418',
+          nama: 'Bagas Pratama',
+          komisariat: 'FEB',
+          angkatan: 2022,
+          jenjang: 'DAP',
+          x: 80,
+          y: 28,
+          riwayat: [
+            { kegiatan: 'Darul Arqam Dasar (DAD)', tahun: 2022, ket: 'Lulus' },
+            { kegiatan: 'Darul Arqam Madya (DAM)', tahun: 2023, ket: 'Lulus' },
+            { kegiatan: 'Darul Arqam Paripurna (DAP)', tahun: 2024, ket: 'Instruktur wilayah' }
+          ]
+        },
+        {
+          nim: '2415021',
+          nama: 'Nadia Kusuma',
+          komisariat: 'FKIP',
+          angkatan: 2024,
+          jenjang: 'DAD',
+          x: 34,
+          y: 74,
+          riwayat: [
+            { kegiatan: 'Masa Taaruf', tahun: 2024, ket: 'Peserta' },
+            { kegiatan: 'Darul Arqam Dasar (DAD)', tahun: 2024, ket: 'Lulus' }
+          ]
+        },
+        {
+          nim: '2511004',
+          nama: 'Rizky Hidayat',
+          komisariat: 'FT',
+          angkatan: 2025,
+          jenjang: 'Belum',
+          x: 68,
+          y: 74,
+          riwayat: []
+        }
+      ];
+
+      var activeRel = 'komisariat';
+      var selectedNim = '2412345';
+
+      var svgEl = document.getElementById('graph-svg');
+      var stageEl = document.getElementById('graph-nodes-stage');
+      var mobileListEl = document.getElementById('graph-mobile-list');
+      var statEdgesEl = document.getElementById('stat-edges');
+      var subtitleEl = document.getElementById('relation-subtitle');
+
+      var inspectorHeading = document.getElementById('inspector-heading');
+      var inspectorMeta = document.getElementById('inspector-meta');
+      var inspectorJenjang = document.getElementById('inspector-jenjang');
+      var inspectorNeighbors = document.getElementById('inspector-neighbors');
+      var inspectorNodeCount = document.getElementById('inspector-node-count');
+      var inspectorChain = document.getElementById('inspector-chain');
+
+      var relSubtitles = {
+        komisariat: 'Menampilkan relasi berdasarkan kesamaan komisariat. Klik simpul untuk melihat rantai riwayat.',
+        angkatan: 'Menampilkan relasi berdasarkan tahun angkatan yang sama. Klik simpul untuk melihat rantai riwayat.',
+        jenjang: 'Menampilkan relasi berdasarkan jenjang perkaderan yang sama. Klik simpul untuk melihat rantai riwayat.'
+      };
+
+      function getEdges() {
+        var edges = [];
+        for (var i = 0; i < nodes.length; i++) {
+          for (var j = i + 1; j < nodes.length; j++) {
+            var a = nodes[i];
+            var b = nodes[j];
+            if (activeRel === 'komisariat' && a.komisariat === b.komisariat) {
+              edges.push({ from: a, to: b, label: a.komisariat });
+            } else if (activeRel === 'angkatan' && a.angkatan === b.angkatan) {
+              edges.push({ from: a, to: b, label: String(a.angkatan) });
+            } else if (activeRel === 'jenjang' && a.jenjang === b.jenjang) {
+              edges.push({ from: a, to: b, label: a.jenjang });
+            }
+          }
+        }
+        return edges;
+      }
+
+      function renderGraph() {
+        var edges = getEdges();
+        statEdgesEl.textContent = String(edges.length);
+        subtitleEl.textContent = relSubtitles[activeRel];
+
+        var neighborNims = {};
+        edges.forEach(function (edge) {
+          if (edge.from.nim === selectedNim) neighborNims[edge.to.nim] = true;
+          if (edge.to.nim === selectedNim) neighborNims[edge.from.nim] = true;
+        });
+
+        // Render SVG edges (viewBox 640 x 384)
+        svgEl.innerHTML = edges.map(function (edge) {
+          var isHighlighted = edge.from.nim === selectedNim || edge.to.nim === selectedNim;
+          var x1 = (edge.from.x / 100) * 640;
+          var y1 = (edge.from.y / 100) * 384;
+          var x2 = (edge.to.x / 100) * 640;
+          var y2 = (edge.to.y / 100) * 384;
+          var mx = (x1 + x2) / 2;
+          var my = (y1 + y2) / 2;
+          var strokeColor = isHighlighted ? '#C026D3' : '#581C87';
+          var strokeOpacity = isHighlighted ? '0.85' : '0.28';
+          var strokeWidth = isHighlighted ? '3' : '2';
+
+          return (
+            '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + strokeColor + '" stroke-opacity="' + strokeOpacity + '" stroke-width="' + strokeWidth + '" stroke-linecap="round" />' +
+            '<rect x="' + (mx - 24) + '" y="' + (my - 11) + '" width="48" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.92" stroke="' + strokeColor + '" stroke-opacity="0.35" />' +
+            '<text x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle" font-family="Fira Code, monospace" font-size="11" fill="#1E1B4B">' + edge.label + '</text>'
+          );
+        }).join('');
+
+        // Render positioned glass node cards
+        stageEl.innerHTML = nodes.map(function (node) {
+          var isSelected = node.nim === selectedNim;
+          var isNeighbor = Boolean(neighborNims[node.nim]);
+          var cardStyle = isSelected
+            ? 'bg-surface border-2 border-accent shadow-xl ring-2 ring-accent/30'
+            : isNeighbor
+              ? 'bg-surface/95 border-2 border-primary/50 shadow-lg'
+              : 'bg-surface/85 border border-surface shadow-md hover:border-primary/40';
+
+          return (
+            '<button type="button" data-nim="' + node.nim + '" style="left:' + node.x + '%;top:' + node.y + '%;transform:translate(-50%,-50%);" class="node-btn absolute w-40 rounded-md p-gutter-sm text-left backdrop-blur-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ' + cardStyle + '">' +
+              '<div class="flex items-center justify-between gap-gutter-xs">' +
+                '<span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">' + node.komisariat + '</span>' +
+                '<span class="px-gutter-xs py-gutter-xs rounded-full bg-primary/10 text-primary font-label text-label-sm" data-design-text-token="label-sm">' + node.jenjang + '</span>' +
+              '</div>' +
+              '<p class="font-title text-title-md text-on-surface mt-gutter-xs" data-design-text-token="title-md">' + node.nama + '</p>' +
+              '<p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + node.angkatan + ' · ' + node.riwayat.length + ' node</p>' +
+            '</button>'
+          );
+        }).join('');
+
+        // Render mobile node list
+        mobileListEl.innerHTML = nodes.map(function (node) {
+          var isSelected = node.nim === selectedNim;
+          var isNeighbor = Boolean(neighborNims[node.nim]);
+          var cardStyle = isSelected
+            ? 'bg-surface border-2 border-accent shadow-lg'
+            : isNeighbor
+              ? 'bg-surface/90 border border-primary/40 shadow-md'
+              : 'bg-surface/80 border border-surface shadow-sm';
+
+          return (
+            '<button type="button" data-nim="' + node.nim + '" class="node-btn w-full rounded-md p-gutter-md text-left flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ' + cardStyle + '">' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + node.nama + '</span>' +
+                '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + node.nim + ' · ' + node.komisariat + ' · ' + node.angkatan + '</span>' +
+              '</div>' +
+              '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary/10 text-primary border border-primary/20 font-label text-label-sm" data-design-text-token="label-sm">' + node.jenjang + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        // Update inspector
+        var current = nodes.find(function (n) { return n.nim === selectedNim; }) || nodes[0];
+        inspectorHeading.textContent = current.nama;
+        inspectorMeta.textContent = current.nim + ' · ' + current.komisariat + ' · ' + current.angkatan;
+        inspectorJenjang.textContent = current.jenjang;
+        inspectorNodeCount.textContent = current.riwayat.length + ' node';
+
+        var connected = nodes.filter(function (n) { return Boolean(neighborNims[n.nim]); });
+        if (connected.length === 0) {
+          inspectorNeighbors.innerHTML = '<span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Tidak ada relasi pada filter ini</span>';
+        } else {
+          inspectorNeighbors.innerHTML = connected.map(function (n) {
+            return '<button type="button" data-nim="' + n.nim + '" class="node-btn px-gutter-sm py-gutter-xs rounded-full bg-primary/10 text-primary border border-primary/20 font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change"><span data-design-text-token="label-sm">' + n.nama + ' (' + n.komisariat + ')</span></button>';
+          }).join('');
+        }
+
+        // Render Linked List chain
+        var chainHtml = '<div class="inline-flex items-center gap-gutter-xs"><span class="px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary font-mono text-mono-sm" data-design-text-token="mono-sm">HEAD</span></div>';
+
+        if (current.riwayat.length === 0) {
+          chainHtml += '<div class="pl-gutter-md py-gutter-xs border-l-2 border-border/60 font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Belum ada riwayat perkaderan</div>';
+        } else {
+          chainHtml += current.riwayat.map(function (item) {
+            return (
+              '<div class="pl-gutter-md border-l-2 border-accent/60 py-gutter-xs">' +
+                '<div class="rounded-md bg-surface-variant/80 border border-border/60 p-gutter-sm flex flex-col gap-gutter-xs">' +
+                  '<span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">' + item.kegiatan + '</span>' +
+                  '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + item.tahun + ' · ' + item.ket + '</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        chainHtml += '<div class="inline-flex items-center gap-gutter-xs"><span class="px-gutter-sm py-gutter-xs rounded bg-surface-variant text-on-surface-variant border border-border/70 font-mono text-mono-sm" data-design-text-token="mono-sm">NULL</span></div>';
+        inspectorChain.innerHTML = chainHtml;
+      }
+
+      document.querySelectorAll('.rel-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeRel = btn.getAttribute('data-rel');
+          document.querySelectorAll('.rel-btn').forEach(function (other) {
+            if (other.getAttribute('data-rel') === activeRel) {
+              other.className = 'rel-btn px-gutter-sm py-gutter-xs rounded bg-accent text-on-accent font-label text-label-sm shadow-sm transition-colors duration-state-change';
+            } else {
+              other.className = 'rel-btn px-gutter-sm py-gutter-xs rounded text-on-surface-variant font-label text-label-sm hover:bg-surface hover:text-on-surface transition-colors duration-state-change';
+            }
+          });
+          renderGraph();
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.node-btn');
+        if (!btn) return;
+        selectedNim = btn.getAttribute('data-nim');
+        renderGraph();
+      });
+
+      renderGraph();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,9 +1,58 @@
 [
   {
-    "nim": "2412345",
-    "nama": "Ahmad",
-    "komisariat": "FT",
+    "nim": "25534045",
+    "nama": "Nadia Rahmawati",
+    "komisariat": "Usman",
+    "angkatan": 2025,
+    "jenjang": "DAD",
+    "riwayat": [
+      {
+        "kegiatan": "Diklat",
+        "tahun": 2025,
+        "ket": "Aktif"
+      }
+    ]
+  },
+  {
+    "nim": "24912088",
+    "nama": "Rizky Pratama",
+    "komisariat": "ALI",
     "angkatan": 2024,
+    "jenjang": "DAM",
+    "riwayat": [
+      {
+        "kegiatan": "Diklat",
+        "tahun": 2024,
+        "ket": ""
+      },
+      {
+        "kegiatan": "Makrab",
+        "tahun": 2025,
+        "ket": "Selesai"
+      }
+    ]
+  },
+  {
+    "nim": "26534003",
+    "nama": "Aulia Putri",
+    "komisariat": "Usman",
+    "angkatan": 2026,
+    "jenjang": "DAD",
+    "riwayat": []
+  },
+  {
+    "nim": "25534090",
+    "nama": "Ilham Syahnara",
+    "komisariat": "Usman",
+    "angkatan": 23,
+    "jenjang": "DAD",
+    "riwayat": []
+  },
+  {
+    "nim": "2557532",
+    "nama": "Aulia Rahma Putri",
+    "komisariat": "Usman",
+    "angkatan": 23,
     "jenjang": "DAD",
     "riwayat": []
   }
