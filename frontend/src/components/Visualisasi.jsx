@@ -1,4 +1,10 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+const ZOOM_MIN = 0.5;
+const ZOOM_MAX = 2.5;
+
+const KONTROL =
+  "inline-flex items-center justify-center w-7 h-7 rounded bg-surface/90 backdrop-blur border border-border/60 text-on-surface-variant shadow-sm hover:bg-surface hover:text-on-surface transition-colors duration-state-change";
 
 const RELASI = {
   komisariat: {
@@ -30,11 +36,106 @@ const CHIP =
 export default function Visualisasi({ daftar, onKelola }) {
   const [relasi, setRelasi] = useState("komisariat");
   const [terpilihNim, setTerpilihNim] = useState(null);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1);
+  const [posisiManual, setPosisiManual] = useState({});
+  const seret = useRef(null);
+  const seretSimpul = useRef(null);
+  const blokKlik = useRef(false);
+  const stageRef = useRef(null);
+
+  function tangkapPointer(el, e) {
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch {
+      // pointer sudah lepas / event sintetis: drag tetap jalan tanpa capture
+    }
+  }
+
+  function mulaiGeser(e) {
+    if (e.target.closest("button")) return;
+    seret.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
+    tangkapPointer(e.currentTarget, e);
+  }
+  function geserKanvas(e) {
+    if (!seret.current) return;
+    setPan({ x: e.clientX - seret.current.x, y: e.clientY - seret.current.y });
+  }
+  function selesaiGeser() {
+    seret.current = null;
+  }
+
+  const zoomDi = useCallback((clientX, clientY, faktor) => {
+    const rect = stageRef.current.getBoundingClientRect();
+    const cx = clientX ?? rect.width / 2;
+    const cy = clientY ?? rect.height / 2;
+    const baru = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, zoom * faktor));
+    if (baru === zoom) return;
+    setPan({ x: cx - ((cx - pan.x) * baru) / zoom, y: cy - ((cy - pan.y) * baru) / zoom });
+    setZoom(baru);
+  }, [zoom, pan]);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const onWheel = (e) => {
+      e.preventDefault();
+      const rect = el.getBoundingClientRect();
+      zoomDi(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.1 : 1 / 1.1);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [zoomDi]);
+
+  function resetTampilan() {
+    setPan({ x: 0, y: 0 });
+    setZoom(1);
+    setPosisiManual({});
+  }
+
+  function mulaiSeretSimpul(e, k, i) {
+    blokKlik.current = false;
+    seretSimpul.current = {
+      nim: k.nim,
+      mulaiX: e.clientX,
+      mulaiY: e.clientY,
+      asal: posisi[i],
+      rect: e.currentTarget.parentElement.getBoundingClientRect(),
+      geser: false,
+    };
+    tangkapPointer(e.currentTarget, e);
+  }
+  function seretSimpulMove(e) {
+    const s = seretSimpul.current;
+    if (!s) return;
+    const dx = e.clientX - s.mulaiX;
+    const dy = e.clientY - s.mulaiY;
+    if (!s.geser && Math.hypot(dx, dy) < 5) return;
+    s.geser = true;
+    setPosisiManual((p) => ({
+      ...p,
+      [s.nim]: {
+        x: Math.min(100, Math.max(0, s.asal.x + (dx / s.rect.width) * 100)),
+        y: Math.min(100, Math.max(0, s.asal.y + (dy / s.rect.height) * 100)),
+      },
+    }));
+  }
+  function selesaiSeretSimpul() {
+    blokKlik.current = seretSimpul.current?.geser ?? false;
+    seretSimpul.current = null;
+  }
+  function pilihSimpul(nim) {
+    if (blokKlik.current) {
+      blokKlik.current = false;
+      return;
+    }
+    setTerpilihNim(nim);
+  }
 
   const terpilih = daftar.find((k) => k.nim === terpilihNim) ?? daftar[0] ?? null;
   const nimTerpilih = terpilih?.nim;
 
-  const posisi = daftar.map((_, i) => posisiSimpul(i, daftar.length));
+  const posisi = daftar.map((k, i) => posisiManual[k.nim] ?? posisiSimpul(i, daftar.length));
 
   const edges = [];
   for (let i = 0; i < daftar.length; i++) {
@@ -94,10 +195,10 @@ export default function Visualisasi({ daftar, onKelola }) {
           </div>
         </div>
       ) : (
-        <main className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
           {/* Kanvas Graf Relasi Kader */}
-          <section aria-labelledby="graph-canvas-heading" className="lg:col-span-8">
-            <article className="rounded-lg bg-surface/80 backdrop-blur-md border border-surface p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+          <section aria-labelledby="graph-canvas-heading" className="lg:col-span-8 h-full">
+            <article className="h-full rounded-lg bg-surface/80 backdrop-blur-md border border-surface p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
               <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
                 <div className="flex flex-col gap-gutter-xs">
                   <h2 id="graph-canvas-heading" className="font-headline text-headline-md text-on-surface">Graf Relasi Kader</h2>
@@ -124,11 +225,19 @@ export default function Visualisasi({ daftar, onKelola }) {
               </header>
 
               {/* Stage Graf Desktop/Tablet (>= sm) */}
-              <div className="hidden sm:block relative w-full h-96 rounded-md bg-surface-variant/50 border border-border/50 overflow-hidden">
+              <div
+                ref={stageRef}
+                className="hidden sm:block relative w-full flex-1 min-h-96 rounded-md bg-surface-variant/50 border border-border/50 overflow-hidden cursor-grab active:cursor-grabbing touch-none select-none"
+                onPointerDown={mulaiGeser}
+                onPointerMove={geserKanvas}
+                onPointerUp={selesaiGeser}
+                onPointerCancel={selesaiGeser}
+              >
                 <svg
                   viewBox="0 0 640 384"
                   preserveAspectRatio="none"
                   className="absolute inset-0 w-full h-full pointer-events-none"
+                  style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: "0 0" }}
                   aria-hidden="true"
                 >
                   {edges.map((e) => {
@@ -167,14 +276,18 @@ export default function Visualisasi({ daftar, onKelola }) {
                   })}
                 </svg>
 
-                <div className="relative w-full h-full">
+                <div className="relative w-full h-full" style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: "0 0" }}>
                   {daftar.map((k, i) => (
                     <button
                       key={k.nim}
                       type="button"
-                      onClick={() => setTerpilihNim(k.nim)}
+                      onClick={() => pilihSimpul(k.nim)}
+                      onPointerDown={(e) => mulaiSeretSimpul(e, k, i)}
+                      onPointerMove={seretSimpulMove}
+                      onPointerUp={selesaiSeretSimpul}
+                      onPointerCancel={selesaiSeretSimpul}
                       style={{ left: `${posisi[i].x}%`, top: `${posisi[i].y}%`, transform: "translate(-50%, -50%)" }}
-                      className={`absolute w-40 rounded-md p-gutter-sm text-left backdrop-blur-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${gayaSimpul(k.nim)}`}
+                      className={`absolute w-40 rounded-md p-gutter-sm text-left backdrop-blur-md cursor-grab active:cursor-grabbing transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${gayaSimpul(k.nim)}`}
                     >
                       <div className="flex items-center justify-between gap-gutter-xs">
                         <span className="font-mono text-mono-sm text-primary tabular-nums truncate">{k.komisariat}</span>
@@ -186,6 +299,22 @@ export default function Visualisasi({ daftar, onKelola }) {
                       </p>
                     </button>
                   ))}
+                </div>
+
+                {/* Kontrol tampilan kanvas */}
+                <div className="absolute top-gutter-sm right-gutter-sm z-10 flex items-center gap-gutter-xs">
+                  <button type="button" onClick={() => zoomDi(null, null, 1 / 1.1)} aria-label="Perkecil" className={KONTROL}>
+                    <span className="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span className="min-w-[42px] text-center font-mono text-mono-sm text-on-surface-variant tabular-nums" aria-live="polite">
+                    {Math.round(zoom * 100)}%
+                  </span>
+                  <button type="button" onClick={() => zoomDi(null, null, 1.1)} aria-label="Perbesar" className={KONTROL}>
+                    <span className="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  </button>
+                  <button type="button" onClick={resetTampilan} aria-label="Reset posisi dan zoom" className={KONTROL}>
+                    <span className="material-symbols-outlined text-body-md" aria-hidden="true">center_focus_strong</span>
+                  </button>
                 </div>
               </div>
 
@@ -225,7 +354,7 @@ export default function Visualisasi({ daftar, onKelola }) {
                     <span className="font-label text-label-sm text-on-surface-variant">Garis Relasi</span>
                   </div>
                 </div>
-                <span className="font-mono text-mono-sm text-on-surface-variant">Klik simpul untuk inspeksi</span>
+                <span className="font-mono text-mono-sm text-on-surface-variant">Geser kanvas atau simpul · scroll untuk zoom · klik simpul untuk inspeksi</span>
               </footer>
             </article>
           </section>

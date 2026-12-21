@@ -80,7 +80,7 @@ export default function Layout({ view, onNavigate, komisariat, children }) {
         </div>
       </aside>
 
-      <div className="flex-1 min-w-0 w-full max-w-6xl mx-auto px-gutter-lg sm:px-page-margin py-section flex flex-col gap-gutter-xl">
+      <div className="flex-1 min-w-0 w-full px-gutter-lg sm:px-page-margin py-section flex flex-col gap-gutter-xl">
         {children}
       </div>
     </div>
