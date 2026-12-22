@@ -1,21 +1,26 @@
 [
   {
-    "nim": "25534045",
-    "nama": "Nadia Rahmawati",
+    "nim": "24534001",
+    "nama": "Ahmad Fauzan",
     "komisariat": "Usman",
-    "angkatan": 2025,
-    "jenjang": "DAD",
+    "angkatan": 2024,
+    "jenjang": "DAM",
     "riwayat": [
       {
         "kegiatan": "Diklat",
-        "tahun": 2025,
+        "tahun": 2024,
         "ket": "Aktif"
+      },
+      {
+        "kegiatan": "Makrab",
+        "tahun": 2025,
+        "ket": ""
       }
     ]
   },
   {
-    "nim": "24912088",
-    "nama": "Rizky Pratama",
+    "nim": "24534002",
+    "nama": "Siti Nurhaliza",
     "komisariat": "ALI",
     "angkatan": 2024,
     "jenjang": "DAM",
@@ -23,37 +28,43 @@
       {
         "kegiatan": "Diklat",
         "tahun": 2024,
-        "ket": ""
-      },
-      {
-        "kegiatan": "Makrab",
-        "tahun": 2025,
         "ket": "Selesai"
       }
     ]
   },
   {
-    "nim": "26534003",
-    "nama": "Aulia Putri",
+    "nim": "24534003",
+    "nama": "Bagas Saputra",
     "komisariat": "Usman",
-    "angkatan": 2026,
-    "jenjang": "DAD",
+    "angkatan": 2024,
+    "jenjang": "DAM",
+    "riwayat": [
+      {
+        "kegiatan": "Makrab",
+        "tahun": 2024,
+        "ket": ""
+      },
+      {
+        "kegiatan": "Musykom",
+        "tahun": 2025,
+        "ket": "Panitia"
+      }
+    ]
+  },
+  {
+    "nim": "24534004",
+    "nama": "Putri Wulandari",
+    "komisariat": "ALI",
+    "angkatan": 2024,
+    "jenjang": "DAM",
     "riwayat": []
   },
   {
-    "nim": "25534090",
-    "nama": "Ilham Syahnara",
-    "komisariat": "Usman",
-    "angkatan": 23,
-    "jenjang": "DAD",
-    "riwayat": []
-  },
-  {
-    "nim": "2557532",
-    "nama": "Aulia Rahma Putri",
-    "komisariat": "Usman",
-    "angkatan": 23,
-    "jenjang": "DAD",
+    "nim": "25534046",
+    "nama": "Aflah Abdurozag",
+    "komisariat": "Umar bin Khattab",
+    "angkatan": 2025,
+    "jenjang": "DAM",
     "riwayat": []
   }
 ]

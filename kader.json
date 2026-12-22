@@ -6,16 +6,9 @@
     "angkatan": 2024,
     "jenjang": "DAM",
     "riwayat": [
-      {
-        "kegiatan": "Diklat",
-        "tahun": 2024,
-        "ket": "Aktif"
-      },
-      {
-        "kegiatan": "Makrab",
-        "tahun": 2025,
-        "ket": ""
-      }
+      { "kegiatan": "Diklat", "tahun": 2024, "ket": "Peserta" },
+      { "kegiatan": "Makrab", "tahun": 2025, "ket": "Panitia" },
+      { "kegiatan": "Baksos", "tahun": 2026, "ket": "Koordinator" }
     ]
   },
   {
@@ -23,40 +16,94 @@
     "nama": "Siti Nurhaliza",
     "komisariat": "ALI",
     "angkatan": 2024,
-    "jenjang": "DAM",
+    "jenjang": "DAD",
     "riwayat": [
-      {
-        "kegiatan": "Diklat",
-        "tahun": 2024,
-        "ket": "Selesai"
-      }
+      { "kegiatan": "Diklat", "tahun": 2024, "ket": "Selesai" }
     ]
   },
   {
     "nim": "24534003",
     "nama": "Bagas Saputra",
+    "komisariat": "Umar bin Khattab",
+    "angkatan": 2024,
+    "jenjang": "DAD",
+    "riwayat": [
+      { "kegiatan": "Makrab", "tahun": 2024, "ket": "Peserta" },
+      { "kegiatan": "Musykom", "tahun": 2025, "ket": "Panitia" }
+    ]
+  },
+  {
+    "nim": "23534004",
+    "nama": "Putri Wulandari",
+    "komisariat": "ALI",
+    "angkatan": 2023,
+    "jenjang": "DAP",
+    "riwayat": [
+      { "kegiatan": "Diklat", "tahun": 2023, "ket": "Selesai" },
+      { "kegiatan": "Upgrading", "tahun": 2024, "ket": "Peserta" },
+      { "kegiatan": "Musykom", "tahun": 2025, "ket": "Pimpinan Sidang" }
+    ]
+  },
+  {
+    "nim": "25534046",
+    "nama": "Aflah Abdurozag",
+    "komisariat": "Usman",
+    "angkatan": 2025,
+    "jenjang": "DAD",
+    "riwayat": []
+  },
+  {
+    "nim": "23534006",
+    "nama": "Rizky Ramadhan",
+    "komisariat": "Umar bin Khattab",
+    "angkatan": 2023,
+    "jenjang": "DAM",
+    "riwayat": [
+      { "kegiatan": "Diklat", "tahun": 2023, "ket": "Selesai" },
+      { "kegiatan": "Baksos", "tahun": 2024, "ket": "Panitia" }
+    ]
+  },
+  {
+    "nim": "25534007",
+    "nama": "Dewi Anggraini",
+    "komisariat": "ALI",
+    "angkatan": 2025,
+    "jenjang": "DAD",
+    "riwayat": [
+      { "kegiatan": "Makrab", "tahun": 2025, "ket": "Peserta" }
+    ]
+  },
+  {
+    "nim": "24534008",
+    "nama": "Fajar Nugroho",
     "komisariat": "Usman",
     "angkatan": 2024,
     "jenjang": "DAM",
     "riwayat": [
-      {
-        "kegiatan": "Makrab",
-        "tahun": 2024,
-        "ket": ""
-      },
-      {
-        "kegiatan": "Musykom",
-        "tahun": 2025,
-        "ket": "Panitia"
-      }
+      { "kegiatan": "Diklat", "tahun": 2024, "ket": "Selesai" },
+      { "kegiatan": "Upgrading", "tahun": 2025, "ket": "Peserta" },
+      { "kegiatan": "Musykom", "tahun": 2026, "ket": "Panitia" }
     ]
   },
   {
-    "nim": "24534004",
-    "nama": "Putri Wulandari",
-    "komisariat": "ALI",
-    "angkatan": 2024,
-    "jenjang": "DAM",
+    "nim": "25534009",
+    "nama": "Nabila Zahra",
+    "komisariat": "Umar bin Khattab",
+    "angkatan": 2025,
+    "jenjang": "DAD",
     "riwayat": []
+  },
+  {
+    "nim": "23534010",
+    "nama": "Muhammad Iqbal",
+    "komisariat": "Usman",
+    "angkatan": 2023,
+    "jenjang": "DAP",
+    "riwayat": [
+      { "kegiatan": "Diklat", "tahun": 2023, "ket": "Selesai" },
+      { "kegiatan": "Makrab", "tahun": 2024, "ket": "Ketua Panitia" },
+      { "kegiatan": "Baksos", "tahun": 2025, "ket": "Koordinator" },
+      { "kegiatan": "Musykom", "tahun": 2026, "ket": "Peserta" }
+    ]
   }
 ]
